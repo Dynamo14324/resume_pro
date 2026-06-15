@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ResumePro AI | ATS Resume Optimizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo">RP</span><div><strong>ResumePro AI</strong><small>Recruiter-grade tailoring</small></div></div>
+      <nav>
+        <a href="#dashboard" class="active">Dashboard</a><a href="#optimize">Optimize</a><a href="#analysis">ATS Analysis</a><a href="#history">Versions</a>
+      </nav>
+      <div class="security-card"><span>🔐</span><p>Resume data is encrypted in your browser. Add your Gemini API key only for this session.</p></div>
+    </aside>
+    <main>
+      <header class="hero" id="dashboard">
+        <div><p class="eyebrow">Modern ATS optimization workspace</p><h1>Generate role-specific resumes from any job description.</h1><p>Paste a role, upload or save your master resume, and let Gemini analyze keywords, responsibilities, skills, gaps, and ATS fit while preserving factual accuracy.</p></div>
+        <div class="stats"><div><strong id="matchScore">--</strong><span>Keyword match</span></div><div><strong id="atsScore">--</strong><span>ATS score</span></div><div><strong id="versionCount">0</strong><span>Versions</span></div></div>
+      </header>
+
+      <section class="grid two" id="optimize">
+        <article class="panel">
+          <div class="panel-title"><h2>1. Master resume</h2><span>Upload, drag, or paste</span></div>
+          <div id="dropZone" class="drop-zone"><input id="resumeFile" type="file" accept=".txt,.md,.docx,.pdf" /><div>📄<strong>Drop resume here</strong><small>TXT/MD imports directly. DOCX/PDF are stored as file names unless your browser extracts text.</small></div></div>
+          <textarea id="resumeInput" placeholder="Paste your factual master resume here..."></textarea>
+          <button id="saveResume" class="secondary">Securely save resume</button>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><h2>2. Job target</h2><span>Deep JD analysis</span></div>
+          <input id="roleTitle" placeholder="Target role, e.g. Senior Product Manager" />
+          <textarea id="jobInput" placeholder="Paste the full job description here..."></textarea>
+          <input id="apiKey" type="password" placeholder="Gemini API key (kept in memory only)" />
+          <button id="generate" class="primary">✨ Generate optimized resume</button>
+        </article>
+      </section>
+
+      <section class="panel progress-panel" aria-live="polite">
+        <div class="spinner" id="spinner"></div><div class="progress-copy"><strong id="progressLabel">Ready for optimization</strong><div class="bar"><span id="progressBar"></span></div><small id="progressDetail">Gemini will evaluate keywords, ATS formatting, achievements, gaps, and recruiter impact.</small></div>
+      </section>
+
+      <section class="grid three" id="analysis">
+        <article class="metric"><h3>ATS compatibility</h3><p id="atsSummary">No analysis yet.</p></article>
+        <article class="metric"><h3>Missing skills</h3><p id="missingSkills">No recommendations yet.</p></article>
+        <article class="metric"><h3>Recruiter focus</h3><p id="recruiterNotes">No notes yet.</p></article>
+      </section>
+
+      <section class="comparison panel">
+        <div class="panel-title"><h2>Side-by-side comparison</h2><div class="actions"><button id="exportPdf" class="secondary">Export PDF</button><button id="exportDocx" class="secondary">Export DOCX</button></div></div>
+        <div class="compare-grid"><div><h3>Original</h3><pre id="originalResume">Your stored resume appears here.</pre></div><div><h3>Optimized</h3><pre id="optimizedResume">Your tailored resume appears here.</pre></div></div>
+      </section>
+
+      <section class="panel" id="history"><div class="panel-title"><h2>Resume history</h2><span>Multiple tailored versions</span></div><div id="historyList" class="history-list"></div></section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
